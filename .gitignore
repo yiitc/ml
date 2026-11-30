@@ -26,3 +26,6 @@ logs/*
 !logs/.gitkeep
 models/*
 !models/.gitkeep
+
+# Backups
+*.bak

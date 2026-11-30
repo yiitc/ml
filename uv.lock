@@ -1143,6 +1143,7 @@ wheels = [
 name = "ml"
 version = "0.1.0"
 source = { virtual = "." }
+default-groups = ["chem", "dl"]
 dependencies = [
     { name = "jupyter" },
     { name = "jupytext" },
@@ -1154,7 +1155,7 @@ dependencies = [
     { name = "scipy" },
 ]
 
-[package.optional-dependencies]
+[package.dev-dependencies]
 chem = [
     { name = "cantera" },
     { name = "coolprop" },
@@ -1166,20 +1167,23 @@ dl = [
 
 [package.metadata]
 requires-dist = [
-    { name = "cantera", marker = "extra == 'chem'", specifier = ">=3.2.0" },
-    { name = "coolprop", marker = "extra == 'chem'", specifier = ">=8.1.0" },
     { name = "jupyter", specifier = ">=1.1.1" },
     { name = "jupytext", specifier = ">=1.19.7" },
     { name = "marimo", specifier = ">=0.26.0" },
     { name = "matplotlib", specifier = ">=3.11.2" },
     { name = "numpy", specifier = ">=2.5.5" },
     { name = "pandas", specifier = ">=3.1.1" },
-    { name = "rdkit", marker = "extra == 'chem'", specifier = ">=2026.9.3" },
     { name = "scikit-learn", specifier = ">=1.9.1" },
     { name = "scipy", specifier = ">=1.18.1" },
-    { name = "torch", marker = "extra == 'dl'", specifier = ">=2.15.0" },
 ]
-provides-extras = ["dl", "chem"]
+
+[package.metadata.requires-dev]
+chem = [
+    { name = "cantera", specifier = ">=3.2.0" },
+    { name = "coolprop", specifier = ">=8.1.0" },
+    { name = "rdkit", specifier = ">=2026.9.3" },
+]
+dl = [{ name = "torch", specifier = ">=2.15.0" }]
 
 [[package]]
 name = "mpmath"

@@ -20,25 +20,29 @@ and surrogate models, deep learning, and chemistry/thermodynamics tooling
 Managed with [uv](https://docs.astral.sh/uv/). Python version is pinned in
 `.python-version` (3.13); exact package versions are locked in `uv.lock`.
 
-- Core: numpy, pandas, matplotlib, scipy, scikit-learn, jupyter, jupytext, marimo
-- Optional `dl`: torch (uses the Apple Silicon GPU via `mps`)
-- Optional `chem`: rdkit, cantera, CoolProp
+- Core (`[project] dependencies`): numpy, pandas, matplotlib, scipy, scikit-learn, jupyter, jupytext, marimo
+- Group `dl`: torch (uses the Apple Silicon GPU via `mps`)
+- Group `chem`: rdkit, cantera, CoolProp
 
-Install / update everything (note: plain `uv sync` removes the optional groups):
-
-```sh
-cd ~/ml
-uv sync --all-extras        # or: uv sync --extra dl, uv sync --extra chem
-```
-
-Activate the virtual environment in your shell (then `python`, `jupyter`, etc. use it):
+`dl` and `chem` are dependency groups listed in `[tool.uv] default-groups`, so a
+plain sync installs everything (core + dl + chem):
 
 ```sh
-source .venv/bin/activate
-deactivate                  # to leave it
+cd ~/code/ml
+uv sync
 ```
 
-Or skip activation and prefix commands with `uv run`.
+The preferred way to run anything is `uv run <command>`. It uses the project's
+`.venv` and syncs it first if `pyproject.toml` or `uv.lock` changed, so there is
+nothing to activate:
+
+```sh
+uv run python src/check_env.py
+uv run jupyter lab
+```
+
+If you prefer an activated shell, `source .venv/bin/activate` works too
+(`deactivate` to leave it).
 
 ## Check the environment
 
@@ -53,7 +57,17 @@ scikit-learn linear regression.
 
 ```sh
 uv add <package>                     # add a core dependency
-uv add --optional dl <package>       # add to an optional group
+uv add --group dl <package>          # add to the dl (or chem) group
 uv run jupyter lab                   # Jupyter in the browser
 uv run marimo edit notebooks/x.py    # marimo notebook
 ```
+
+## Daily session
+
+```sh
+tmux new -A -s ml                    # create or reattach the "ml" session
+cd ~/code/ml
+nvim .
+```
+
+Then open a second tmux window with `Ctrl-b c` and run `claude` there.

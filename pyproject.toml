@@ -13,7 +13,7 @@ dependencies = [
     "scipy>=1.18.1",
 ]
 
-[project.optional-dependencies]
+[dependency-groups]
 dl = [
     "torch>=2.15.0",
 ]
@@ -22,3 +22,6 @@ chem = [
     "coolprop>=8.1.0",
     "rdkit>=2026.9.3",
 ]
+
+[tool.uv]
+default-groups = ["dl", "chem"]

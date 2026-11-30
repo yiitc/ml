@@ -1,4 +1,4 @@
-"""Sanity check for the ~/ml environment.
+"""Sanity check for the ~/code/ml environment.
 
 Run with:  uv run python src/check_env.py
 """
