@@ -74,6 +74,10 @@ Then open a second tmux window with `Ctrl-b c` and run `claude` there.
 
 ## How Claude is used
 
+**Authorship:** I designed the workflow and how `CLAUDE.md` is organized. Claude
+wrote the actual contents of every file in this repo to date, code and Markdown
+alike.
+
 [Claude Code](https://claude.com/claude-code) is used here as a tutor first and
 a coder second. The goal is that I can understand and write the code myself. The
 full instructions it follows are in [`CLAUDE.md`](CLAUDE.md); in short:
