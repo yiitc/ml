@@ -71,3 +71,16 @@ nvim .
 ```
 
 Then open a second tmux window with `Ctrl-b c` and run `claude` there.
+
+## How Claude is used
+
+[Claude Code](https://claude.com/claude-code) is used here as a tutor first and
+a coder second. The goal is that I can understand and write the code myself. The
+full instructions it follows are in [`CLAUDE.md`](CLAUDE.md); in short:
+
+- It explains the concept before any code.
+- For exercises and core pieces (data splits, training loops, evaluation,
+  models) it gives hints, not full solutions, unless I explicitly ask.
+- It reviews my code and asks me to justify modeling choices.
+- It may automate routine work (setup, boilerplate, dependencies, running
+  experiments) and says what it did.
